@@ -8,10 +8,10 @@ over the deterministic benchmark V_O/(V_O+E[V_L]), the realised-slippage
 variance of footnote 7, and the LP's opening reservation price p_O = K_O +
 A sgn(Q_O)|Q_O/q_*|^delta (Eq. 16) together with the log opening premium.
 
-Context7 was checked for scipy.stats (used directly below for the lognormal
-late-volume model) and for a dedicated optimal-execution library; no library
-implements this broker timing decision or the LP opening-premium formula, so
-both are implemented from scratch per Eq. (15)-(16) and footnote 7.
+scipy.stats is used directly below for the lognormal late-volume model; no
+library implements this broker timing decision or the LP opening-premium
+formula, so both are implemented from scratch per Eq. (15)-(16) and
+footnote 7.
 """
 
 from __future__ import annotations

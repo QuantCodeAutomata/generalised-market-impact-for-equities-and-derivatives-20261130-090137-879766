@@ -6,11 +6,9 @@ option-bucket vega exposures q_j to factor exposures z_m = sum_j B_{mj} q_j
 with delta_m = 1 - beta_m + gamma_m(2H_m-1) (Eq. 13), and the bucket-level
 quote adjustment Delta sigma_j = sum_m B_{mj} h_m(z_m) (Eq. 14).
 
-Context7 was checked for sklearn.decomposition.PCA (mentioned in the paper's
-implementation notes as one way to build B_{mj}) via the library-research
-step; PCA is used here only to build an orthonormal loading matrix from a
-parametric level/skew/curvature/term-structure basis, not to replace Eq. (13)
-or Eq. (14), which are implemented exactly as given.
+sklearn.decomposition.PCA is used here only to build an orthonormal loading
+matrix from a parametric level/skew/curvature/term-structure basis, not to
+replace Eq. (13) or Eq. (14), which are implemented exactly as given.
 """
 
 from __future__ import annotations

@@ -9,8 +9,7 @@ Kelly-optimal fraction f_MV = mu/sigma^2; the downward shift of the exact
 log-utility optimum under discrete adjustment (finite tau_adj) and under
 uncertainty about f*; and the catastrophe-bond example of Eq. (19).
 
-Context7 was checked for a Kelly-criterion/position-sizing library; none of
-the available libraries (pyportfolioopt, skfolio, quantstats) implements the
+No available library (pyportfolioopt, skfolio, quantstats) implements the
 finite-horizon exact log-utility certainty equivalent or its departure from
 the quadratic approximation, so both are implemented from scratch per
 Eq. (17)-(19).

@@ -6,8 +6,7 @@ the certainty equivalent CE(q; m, T) (Eq. 4), the size-dependent holding
 horizon T(q) (Eq. 7), and Proposition 1's closed-form optimal schedule
 m(q) = A (q/q_*)^delta with delta = 1 - beta + gamma(2H-1) (Eq. 8-9).
 
-Context7 was checked for a mean-variance/CARA portfolio-optimisation library
-(skfolio, pyportfolioopt) that could replace this derivation; neither
+No mean-variance/CARA portfolio-optimisation library (skfolio, pyportfolioopt)
 implements a size-and-horizon-scaling certainty-equivalent optimisation of
 this form, so the optimisation is implemented from scratch per Eq. (3)-(9).
 """

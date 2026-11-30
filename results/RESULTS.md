@@ -205,5 +205,5 @@ qualitative claims rather than reported values.
 
 ## Not reproduced
 
-Nothing is omitted: all four selected experiments produced the artefacts and
-metrics listed above.
+Nothing is omitted: all four experiments produced the artefacts and metrics
+listed above.
