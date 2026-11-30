@@ -46,6 +46,7 @@ from src.vwap_execution import (
     lognormal_late_volume_moments,
     lp_opening_premium,
     optimal_opening_fraction,
+    overnight_intraday_log_returns,
 )
 
 RESULTS_DIR = Path(__file__).resolve().parent.parent / "results"
@@ -144,17 +145,7 @@ def empirical_overnight_intraday_split() -> dict:
     tickers = most_liquid_us_tickers(config.EXP3_SAMPLE_START, universe_size)
     bars, meta = load_ohlcv(tickers, config.EXP3_SAMPLE_START, config.EXP3_SAMPLE_END, "1d")
     assert not bars.empty
-    bars = bars.sort_values(["ticker", "date"])
-    overnight, intraday = [], []
-    for _ticker, group in bars.groupby("ticker"):
-        group = group.sort_values("date")
-        prev_close = group["close"].shift(1)
-        overnight_ret = np.log(group["open"] / prev_close)
-        intraday_ret = np.log(group["close"] / group["open"])
-        overnight.append(overnight_ret.dropna())
-        intraday.append(intraday_ret.dropna())
-    overnight_all = pd.concat(overnight)
-    intraday_all = pd.concat(intraday)
+    overnight_all, intraday_all = overnight_intraday_log_returns(bars)
     return {
         "universe_size_requested": universe_size,
         "universe_size_loaded": int(bars["ticker"].nunique()),

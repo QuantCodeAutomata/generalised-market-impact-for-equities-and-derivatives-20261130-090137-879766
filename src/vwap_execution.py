@@ -17,6 +17,7 @@ footnote 7.
 from __future__ import annotations
 
 import numpy as np
+import pandas as pd
 from scipy import stats
 
 
@@ -105,3 +106,21 @@ def log_opening_premium(Q_O: np.ndarray, A_log: float, q_star: float, delta: flo
     Q_O = np.asarray(Q_O, dtype=float)
     assert q_star > 0
     return A_log * np.sign(Q_O) * np.abs(Q_O / q_star) ** delta
+
+
+def overnight_intraday_log_returns(bars: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
+    """Per-ticker close-to-open ("overnight") and open-to-close ("intraday")
+    log returns from daily bars with columns ``ticker``, ``date``, ``open``,
+    ``close`` (Section 5: the documented sign pattern of the overnight versus
+    intraday return split). The overnight return for a given date uses only
+    the previous trading day's close and that date's open, so it never looks
+    ahead into the trading session it precedes."""
+    assert {"ticker", "date", "open", "close"} <= set(bars.columns)
+    bars = bars.sort_values(["ticker", "date"])
+    overnight, intraday = [], []
+    for _ticker, group in bars.groupby("ticker"):
+        group = group.sort_values("date")
+        prev_close = group["close"].shift(1)
+        overnight.append(np.log(group["open"] / prev_close).dropna())
+        intraday.append(np.log(group["close"] / group["open"]).dropna())
+    return pd.concat(overnight), pd.concat(intraday)

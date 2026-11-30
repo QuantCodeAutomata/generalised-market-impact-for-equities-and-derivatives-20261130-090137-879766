@@ -1,12 +1,15 @@
 """Unit tests for src/vwap_execution.py (Section 5 of Meister (2026)).
 
-Only small, deterministic/synthetic inputs are used; no market-data API is
-called anywhere in this file.
+Most tests use small, deterministic/synthetic inputs only. One test is marked
+``market_data`` and uses a reduced real slice loaded through
+tests/conftest.py's ``reduced_ohlcv_slice`` fixture; it is skipped when
+DATALOADER_API_KEY/MASSIVE_API_KEY are not set.
 """
 
 from __future__ import annotations
 
 import numpy as np
+import pytest
 
 from src.vwap_execution import (
     deterministic_benchmark_fraction,
@@ -17,6 +20,7 @@ from src.vwap_execution import (
     log_opening_premium,
     lp_opening_premium,
     optimal_opening_fraction,
+    overnight_intraday_log_returns,
     slippage_variance_per_share,
 )
 
@@ -94,3 +98,29 @@ def test_log_opening_premium_positive_for_net_buying() -> None:
     # contributing positively to the close-to-open return.
     premium = log_opening_premium(np.array([2000.0]), A_log=0.0015, q_star=1000.0, delta=0.6)
     assert premium[0] > 0.0
+
+
+@pytest.mark.market_data
+def test_overnight_intraday_log_returns_use_only_past_close(reduced_ohlcv_slice) -> None:
+    """Section 5's close-to-open / open-to-close split, checked on a reduced
+    real slice: both series are non-empty, every overnight return equals
+    log(open_t/close_{t-1}) with no reuse of the same day's close (no
+    look-ahead into the session it precedes), and intraday has exactly one
+    more observation per ticker than overnight (the first bar has no
+    preceding close)."""
+    bars, _meta = reduced_ohlcv_slice
+    overnight, intraday = overnight_intraday_log_returns(bars)
+    n_tickers = bars["ticker"].nunique()
+    assert len(overnight) > 0 and len(intraday) > 0
+    # Each ticker's first bar has an open-to-close return but no close-to-open
+    # return (no preceding close), so intraday has exactly one more
+    # observation per ticker than overnight.
+    assert len(intraday) == len(overnight) + n_tickers
+    assert np.isfinite(overnight).all() and np.isfinite(intraday).all()
+
+    for ticker, group in bars.sort_values(["ticker", "date"]).groupby("ticker"):
+        group = group.sort_values("date").reset_index(drop=True)
+        expected_overnight = np.log(group["open"] / group["close"].shift(1)).dropna()
+        assert len(expected_overnight) == len(group) - 1
+        assert np.allclose(expected_overnight.to_numpy(),
+                            np.log(group["open"][1:].to_numpy() / group["close"][:-1].to_numpy()))

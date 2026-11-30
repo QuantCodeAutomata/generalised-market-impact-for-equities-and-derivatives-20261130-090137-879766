@@ -33,6 +33,7 @@ def reduced_ohlcv_slice(request: pytest.FixtureRequest):
     from data.data_loader import load_ohlcv
 
     cache_key = "reduced_ohlcv_slice_v1"
+    numeric_cols = ["open", "high", "low", "close", "volume"]
     cached = request.config.cache.get(cache_key, None)
     if cached is not None:
         import pandas as pd
@@ -40,6 +41,7 @@ def reduced_ohlcv_slice(request: pytest.FixtureRequest):
         bars = pd.DataFrame(cached["bars"])
         bars["timestamp"] = pd.to_datetime(bars["timestamp"], utc=True)
         bars["date"] = pd.to_datetime(bars["date"])
+        bars[numeric_cols] = bars[numeric_cols].apply(pd.to_numeric)
         return bars, cached["meta"]
 
     bars, meta = load_ohlcv(
@@ -48,8 +50,11 @@ def reduced_ohlcv_slice(request: pytest.FixtureRequest):
         end_date="2022-06-30",
         timeframe="1d",
     )
+    cache_bars = bars.copy()
+    cache_bars["timestamp"] = cache_bars["timestamp"].astype(str)
+    cache_bars["date"] = cache_bars["date"].astype(str)
     request.config.cache.set(cache_key, {
-        "bars": bars.astype(str).to_dict(orient="list"),
+        "bars": cache_bars.to_dict(orient="list"),
         "meta": {"failed": meta.get("failed", {})},
     })
     return bars, meta
