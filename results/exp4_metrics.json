@@ -1,0 +1,278 @@
+{
+  "f_MV": 1.9999999999999996,
+  "discrete_adjustment": [
+    {
+      "tau_adj": 2.0,
+      "f_star": 1.272482976285645,
+      "f_MV": 1.9999999999999996,
+      "gap": 0.7275170237143544
+    },
+    {
+      "tau_adj": 1.0,
+      "f_star": 1.477056705492483,
+      "f_MV": 1.9999999999999996,
+      "gap": 0.5229432945075165
+    },
+    {
+      "tau_adj": 0.5,
+      "f_star": 1.7842935725311309,
+      "f_MV": 1.9999999999999996,
+      "gap": 0.2157064274688687
+    },
+    {
+      "tau_adj": 0.25,
+      "f_star": 1.9151033151875179,
+      "f_MV": 1.9999999999999996,
+      "gap": 0.0848966848124817
+    },
+    {
+      "tau_adj": 0.1,
+      "f_star": 1.9674206755234174,
+      "f_MV": 1.9999999999999996,
+      "gap": 0.03257932447658218
+    },
+    {
+      "tau_adj": 0.05,
+      "f_star": 1.9838644346700745,
+      "f_MV": 1.9999999999999996,
+      "gap": 0.016135565329925106
+    },
+    {
+      "tau_adj": 0.02,
+      "f_star": 1.993579170083028,
+      "f_MV": 1.9999999999999996,
+      "gap": 0.00642082991697146
+    },
+    {
+      "tau_adj": 0.01,
+      "f_star": 1.996794877120545,
+      "f_MV": 1.9999999999999996,
+      "gap": 0.003205122879454514
+    },
+    {
+      "tau_adj": 0.005,
+      "f_star": 1.9983984718893388,
+      "f_MV": 1.9999999999999996,
+      "gap": 0.0016015281106607215
+    },
+    {
+      "tau_adj": 0.002,
+      "f_star": 1.999360904946691,
+      "f_MV": 1.9999999999999996,
+      "gap": 0.0006390950533086137
+    },
+    {
+      "tau_adj": 0.001,
+      "f_star": 1.999679976425651,
+      "f_MV": 1.9999999999999996,
+      "gap": 0.0003200235743485713
+    }
+  ],
+  "uncertain_optimum": {
+    "f_star_sigma": 0.4999999999999999,
+    "f_argmax": 1.4915254237288131,
+    "f_MV": 1.9999999999999996
+  },
+  "catastrophe_bond": [
+    {
+      "p": 0.01,
+      "r": 0.05,
+      "max_abs_ce_gap": 0.03197720694661569,
+      "f_exact_optimum": 0.7899999999999999,
+      "f_quadratic_optimum": 0.99,
+      "abs_optimum_gap": 0.20000000000000007
+    },
+    {
+      "p": 0.01,
+      "r": 0.1,
+      "max_abs_ce_gap": 0.034834724242611456,
+      "f_exact_optimum": 0.89,
+      "f_quadratic_optimum": 0.99,
+      "abs_optimum_gap": 0.09999999999999998
+    },
+    {
+      "p": 0.01,
+      "r": 0.25,
+      "max_abs_ce_gap": 0.054666107765279526,
+      "f_exact_optimum": 0.95,
+      "f_quadratic_optimum": 0.99,
+      "abs_optimum_gap": 0.040000000000000036
+    },
+    {
+      "p": 0.01,
+      "r": 0.5,
+      "max_abs_ce_gap": 0.11718089333565757,
+      "f_exact_optimum": 0.97,
+      "f_quadratic_optimum": 0.99,
+      "abs_optimum_gap": 0.020000000000000018
+    },
+    {
+      "p": 0.01,
+      "r": 1.0,
+      "max_abs_ce_gap": 0.3155924295108439,
+      "f_exact_optimum": 0.98,
+      "f_quadratic_optimum": 0.99,
+      "abs_optimum_gap": 0.010000000000000009
+    },
+    {
+      "p": 0.02,
+      "r": 0.05,
+      "max_abs_ce_gap": 0.0628763301967821,
+      "f_exact_optimum": 0.58,
+      "f_quadratic_optimum": 0.99,
+      "abs_optimum_gap": 0.41000000000000003
+    },
+    {
+      "p": 0.02,
+      "r": 0.1,
+      "max_abs_ce_gap": 0.06518871600670718,
+      "f_exact_optimum": 0.7799999999999999,
+      "f_quadratic_optimum": 0.99,
+      "abs_optimum_gap": 0.21000000000000008
+    },
+    {
+      "p": 0.02,
+      "r": 0.25,
+      "max_abs_ce_gap": 0.08312690479909585,
+      "f_exact_optimum": 0.9,
+      "f_quadratic_optimum": 0.99,
+      "abs_optimum_gap": 0.08999999999999997
+    },
+    {
+      "p": 0.02,
+      "r": 0.5,
+      "max_abs_ce_gap": 0.141708516013965,
+      "f_exact_optimum": 0.94,
+      "f_quadratic_optimum": 0.99,
+      "abs_optimum_gap": 0.050000000000000044
+    },
+    {
+      "p": 0.02,
+      "r": 1.0,
+      "max_abs_ce_gap": 0.3297115377580887,
+      "f_exact_optimum": 0.96,
+      "f_quadratic_optimum": 0.99,
+      "abs_optimum_gap": 0.030000000000000027
+    },
+    {
+      "p": 0.05,
+      "r": 0.05,
+      "max_abs_ce_gap": 0.1562220360972813,
+      "f_exact_optimum": 0.0,
+      "f_quadratic_optimum": 0.0,
+      "abs_optimum_gap": 0.0
+    },
+    {
+      "p": 0.05,
+      "r": 0.1,
+      "max_abs_ce_gap": 0.15696224389899444,
+      "f_exact_optimum": 0.44999999999999996,
+      "f_quadratic_optimum": 0.7810552763819095,
+      "abs_optimum_gap": 0.33105527638190957
+    },
+    {
+      "p": 0.05,
+      "r": 0.25,
+      "max_abs_ce_gap": 0.16942813965054462,
+      "f_exact_optimum": 0.75,
+      "f_quadratic_optimum": 0.99,
+      "abs_optimum_gap": 0.24
+    },
+    {
+      "p": 0.05,
+      "r": 0.5,
+      "max_abs_ce_gap": 0.2166145190488873,
+      "f_exact_optimum": 0.85,
+      "f_quadratic_optimum": 0.99,
+      "abs_optimum_gap": 0.14
+    },
+    {
+      "p": 0.05,
+      "r": 1.0,
+      "max_abs_ce_gap": 0.3744211024998234,
+      "f_exact_optimum": 0.8999999999999999,
+      "f_quadratic_optimum": 0.99,
+      "abs_optimum_gap": 0.09000000000000008
+    },
+    {
+      "p": 0.1,
+      "r": 0.05,
+      "max_abs_ce_gap": 0.3139593330981134,
+      "f_exact_optimum": 0.0,
+      "f_quadratic_optimum": 0.0,
+      "abs_optimum_gap": 0.0
+    },
+    {
+      "p": 0.1,
+      "r": 0.1,
+      "max_abs_ce_gap": 0.31228996571947315,
+      "f_exact_optimum": 0.0,
+      "f_quadratic_optimum": 0.0,
+      "abs_optimum_gap": 0.0
+    },
+    {
+      "p": 0.1,
+      "r": 0.25,
+      "max_abs_ce_gap": 0.31632634356962597,
+      "f_exact_optimum": 0.5,
+      "f_quadratic_optimum": 0.8905025125628141,
+      "abs_optimum_gap": 0.3905025125628141
+    },
+    {
+      "p": 0.1,
+      "r": 0.5,
+      "max_abs_ce_gap": 0.3458683074404242,
+      "f_exact_optimum": 0.7,
+      "f_quadratic_optimum": 0.99,
+      "abs_optimum_gap": 0.29000000000000004
+    },
+    {
+      "p": 0.1,
+      "r": 1.0,
+      "max_abs_ce_gap": 0.45677784373604813,
+      "f_exact_optimum": 0.8,
+      "f_quadratic_optimum": 0.99,
+      "abs_optimum_gap": 0.18999999999999995
+    },
+    {
+      "p": 0.2,
+      "r": 0.05,
+      "max_abs_ce_gap": 0.6375381289747775,
+      "f_exact_optimum": 0.0,
+      "f_quadratic_optimum": 0.0,
+      "abs_optimum_gap": 0.0
+    },
+    {
+      "p": 0.2,
+      "r": 0.1,
+      "max_abs_ce_gap": 0.6318398168604306,
+      "f_exact_optimum": 0.0,
+      "f_quadratic_optimum": 0.0,
+      "abs_optimum_gap": 0.0
+    },
+    {
+      "p": 0.2,
+      "r": 0.25,
+      "max_abs_ce_gap": 0.6216082982827886,
+      "f_exact_optimum": 0.0,
+      "f_quadratic_optimum": 0.0,
+      "abs_optimum_gap": 0.0
+    },
+    {
+      "p": 0.2,
+      "r": 0.5,
+      "max_abs_ce_gap": 0.6209150717234981,
+      "f_exact_optimum": 0.4,
+      "f_quadratic_optimum": 0.5571859296482412,
+      "abs_optimum_gap": 0.15718592964824118
+    },
+    {
+      "p": 0.2,
+      "r": 1.0,
+      "max_abs_ce_gap": 0.6508943262084973,
+      "f_exact_optimum": 0.6000000000000001,
+      "f_quadratic_optimum": 0.9352763819095478,
+      "abs_optimum_gap": 0.33527638190954767
+    }
+  ]
+}

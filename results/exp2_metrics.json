@@ -1,0 +1,100 @@
+{
+  "loadings_shape": [
+    4,
+    15
+  ],
+  "delta_m": [
+    0.75,
+    0.6599999999999999,
+    0.4,
+    0.9
+  ],
+  "delta_m_admissible": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "cross_strike_spillover_table": [
+    {
+      "bucket_index": 0,
+      "bucket_label": "25d put/1m",
+      "delta_sigma_j": 58.665013686460675
+    },
+    {
+      "bucket_index": 1,
+      "bucket_label": "10d put/1m",
+      "delta_sigma_j": 59.39155238122543
+    },
+    {
+      "bucket_index": 2,
+      "bucket_label": "ATM/1m",
+      "delta_sigma_j": 59.633731945764765
+    },
+    {
+      "bucket_index": 3,
+      "bucket_label": "10d call/1m",
+      "delta_sigma_j": 59.39155238007866
+    },
+    {
+      "bucket_index": 4,
+      "bucket_label": "25d call/1m",
+      "delta_sigma_j": 58.66501368416712
+    },
+    {
+      "bucket_index": 5,
+      "bucket_label": "25d put/3m",
+      "delta_sigma_j": 58.66501368646247
+    },
+    {
+      "bucket_index": 6,
+      "bucket_label": "10d put/3m",
+      "delta_sigma_j": 59.391552381227235
+    },
+    {
+      "bucket_index": 7,
+      "bucket_label": "ATM/3m",
+      "delta_sigma_j": 59.63373194576657
+    },
+    {
+      "bucket_index": 8,
+      "bucket_label": "10d call/3m",
+      "delta_sigma_j": 59.39155238008046
+    },
+    {
+      "bucket_index": 9,
+      "bucket_label": "25d call/3m",
+      "delta_sigma_j": 58.665013684168926
+    },
+    {
+      "bucket_index": 10,
+      "bucket_label": "25d put/6m",
+      "delta_sigma_j": 58.66501368646428
+    },
+    {
+      "bucket_index": 11,
+      "bucket_label": "10d put/6m",
+      "delta_sigma_j": 59.39155238122904
+    },
+    {
+      "bucket_index": 12,
+      "bucket_label": "ATM/6m",
+      "delta_sigma_j": 59.633731945768375
+    },
+    {
+      "bucket_index": 13,
+      "bucket_label": "10d call/6m",
+      "delta_sigma_j": 59.39155238008227
+    },
+    {
+      "bucket_index": 14,
+      "bucket_label": "25d call/6m",
+      "delta_sigma_j": 58.66501368417073
+    }
+  ],
+  "sign_asymmetry_max_abs_diff": 0.0,
+  "two_bucket_superposition": {
+    "z_m_linear": true,
+    "z_m_max_abs_diff": 0.0
+  }
+}
